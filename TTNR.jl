@@ -1,4 +1,4 @@
-using Pkg; Pkg.activate(@__DIR__)
+using Pkg; Pkg.activate(".")
 using TensorKit, TNRKit, Plots, JLD2, ProgressMeter
 using LinearAlgebra, Logging, Printf
 

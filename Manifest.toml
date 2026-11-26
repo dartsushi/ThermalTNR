@@ -2055,7 +2055,7 @@ weakdeps = ["PrettyTables"]
 
 [[deps.TNRKit]]
 deps = ["Combinatorics", "DocStringExtensions", "FastGaussQuadrature", "KrylovKit", "LinearAlgebra", "LoggingExtras", "MatrixAlgebraKit", "NonlinearSolve", "OptimKit", "Printf", "QuadGK", "Roots", "SpecialFunctions", "StableRNGs", "TensorKit", "TensorKitSectors", "TensorKitTensors", "Zygote"]
-git-tree-sha1 = "f53789dd4e8e5c9c8eba2216afb1e7ee0218d7c8"
+path = "/Users/aueda/Documents/GitHub/ThermalPEPOKit/ThermalTNRKit.jl"
 uuid = "7dfc3ef0-df9b-475f-b8e2-b91f34f5d84d"
 version = "0.8.0"
 
