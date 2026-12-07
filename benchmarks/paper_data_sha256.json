@@ -1,0 +1,6 @@
+{
+  "benchmarks/free_energy_comparison.tsv": "6b7fadc0e374be04e4f65e5e68550695dec14421ed9cc49d6cff7f93f6a8b678",
+  "benchmarks/ising_alpha.tsv": "9f2a0ff59ea2313612a605847b2a1b1cc1f0d1ececa1fd51799f634dca5a93d3",
+  "benchmarks/ising_fig2_chi24.tsv": "5279baa6af546db6ccecf3e0b5c09a00057a475a458abc85d6f006bf55329ea1",
+  "benchmarks/ising_fig2_chi24_run.tsv": "f17a7ccd56db93fd36beeb0150f72e1e2df2a997b8eef64c32c1bd645b04e8a3"
+}

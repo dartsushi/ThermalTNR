@@ -1,0 +1,57 @@
+% Standalone REVTeX preview. Run from the project root:
+% mkdir -p /private/tmp/thermaltnr-manuscript-tex
+% manuscript_root="$PWD"
+% pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/private/tmp/thermaltnr-manuscript-tex docs/manuscript/preview.tex
+% (cd /private/tmp/thermaltnr-manuscript-tex && BIBINPUTS="$manuscript_root:" bibtex preview)
+% pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/private/tmp/thermaltnr-manuscript-tex docs/manuscript/preview.tex
+% pdflatex -interaction=nonstopmode -halt-on-error -output-directory=/private/tmp/thermaltnr-manuscript-tex docs/manuscript/preview.tex
+%
+% Integration:
+% 1. Replace the old objective/alpha=1 discussion with main_text.tex.
+%    Keep the existing first-order CTMRG motivation immediately before it.
+% 2. Insert appendix.tex after the existing \appendix command.
+% 3. Merge references.bib and reconcile existing citation keys/labels.
+% 4. Insert figure blocks at their manuscript locations; put the alpha
+%    scan in the Appendix. Caption bodies are in captions.tex.
+% Paths below are relative to the project root.
+
+\documentclass[aps,prl,reprint,nofootinbib,floatfix]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage{capt-of}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\begin{document}
+\title{GlobalTNR: manuscript additions}
+\maketitle
+
+\input{docs/manuscript/main_text.tex}
+\appendix
+\input{docs/manuscript/appendix.tex}
+\bibliographystyle{apsrev4-2}
+\bibliography{docs/manuscript/references}
+
+% Caption proofs are nonfloating, so short replacement text does not
+% create the float-only pages of a full PRL article.
+\clearpage
+\onecolumngrid
+\input{docs/manuscript/captions.tex}
+\begin{center}
+  \includegraphics[width=\textwidth]{output/pdf/free_energy_benchmarks.pdf}
+  \captionof{figure}{\GlobalTNRFreeEnergyCaption}
+  \label{fig:free-energy-benchmarks}
+\end{center}
+\vspace{12pt}
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{output/pdf/ising_fig2.pdf}
+  \captionof{figure}{\GlobalTNRIsingSpectrumCaption}
+  \label{fig:ising-tnr-spectrum}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{output/pdf/ising_alpha.pdf}
+  \captionof{figure}{\GlobalTNRAlphaCaption}
+  \label{fig:ising-environment-weight}
+\end{minipage}
+\end{document}

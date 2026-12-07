@@ -1,0 +1,27 @@
+% REVTeX figure blocks. Use graphicx and include the blocks at their manuscript locations.
+% Paths are relative to the ThermalTNR project root.
+\input{docs/manuscript/captions.tex}
+
+% Main text: replacement for Table I.
+\begin{figure*}[tb]
+  \centering
+  \includegraphics[width=\textwidth]{output/pdf/free_energy_benchmarks.pdf}
+  \caption{\GlobalTNRFreeEnergyCaption}
+  \label{fig:free-energy-benchmarks}
+\end{figure*}
+
+% Main text: critical Ising spectrum.
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\columnwidth]{output/pdf/ising_fig2.pdf}
+  \caption{\GlobalTNRIsingSpectrumCaption}
+  \label{fig:ising-tnr-spectrum}
+\end{figure}
+
+% Appendix: dependence on the environment weight.
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\columnwidth]{output/pdf/ising_alpha.pdf}
+  \caption{\GlobalTNRAlphaCaption}
+  \label{fig:ising-environment-weight}
+\end{figure}

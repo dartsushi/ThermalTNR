@@ -1,0 +1,39 @@
+% Shared caption text. Copy each macro body directly into \caption{...}.
+% Figure blocks: benchmarks/prl_figures.tex. Put the alpha scan in the Appendix.
+
+\providecommand{\GlobalTNRFreeEnergyCaption}{%
+  Absolute free-energy errors at $\chi=16$, with
+  $\chi_{\mathrm{env}}=16$ for environment-based methods.
+  (a) Ising error per spin at seven temperatures
+  $T/T_c=0.994,0.996,\ldots,1.006$, where
+  $T_c=2/\ln(1+\sqrt2)$ and $J=k_{\mathrm B}=1$;
+  the vertical dashed line marks $T_c$.
+  (b) Errors per spin for critical Ising and per vertex for
+  six-vertex ice ($a=b=c=1$, $\beta=1$), compared across algorithms.
+  The panels share the absolute-error scale.
+  GlobalTNR uses the relative-normalized weight $\alpha=10$;
+  the matched local Loop-TNR control uses $\alpha=0$.
+  GTRG denotes CTM-HOTRG.
+  Loop fits use at most 600 iterations and GlobalTNR environments
+  at most 160 CTM sweeps per RG step.}
+
+\providecommand{\GlobalTNRIsingSpectrumCaption}{%
+  Critical Ising scaling dimensions $\Delta\leq4$ (black crosses)
+  and central charge $c$ (red crosses) over 40 GlobalTNR steps,
+  using $\alpha=10$ and $\chi=\chi_{\mathrm{env}}=24$.
+  Each step allows 600 loop-optimization iterations and 160 CTM
+  sweeps. Dashed lines indicate exact Ising scaling dimensions
+  and $c=1/2$. The observables are obtained from transfer-eigenvalue
+  ratios with the bulk normalization canceled.}
+
+\providecommand{\GlobalTNRAlphaCaption}{%
+  Critical Ising absolute free-energy error per spin versus the
+  relative-normalized environment weight $\alpha$ at
+  $\chi=\chi_{\mathrm{env}}=16$.
+  Every point starts from the same microscopic tensor and uses
+  40 RG steps, at most 600 loop-fit iterations per step, and,
+  for $\alpha>0$, at most 160 CTM sweeps per step.
+  Open circles show absolute errors irrespective of sign;
+  $\alpha=0$ is the matched local control.
+  The horizontal scale is linear up to $\alpha=1$ and logarithmic
+  above it.}
