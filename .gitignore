@@ -1,3 +1,40 @@
-.ipynb_checkpoints
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+.dependencies/
+/results/
+archive/backups/
+output/notebooks/
+*.partial
 
-results
+# Private local experiments and their original inputs.
+/PEPO_hubbard/
+/benchmarks/hubbard_bkt/
+/test/local_hubbard/
+/.local/
+/tmp/
+*.jld2
+*.jld2.*
+/Thermalpepo.ipynb
+/test.ipynb
+/TTNR.jl
+/archive/legacy/
+/archive/notebook_checkpoints/
+/archive/cleanup_manifest.json
+/docs/manuscript/hubbard_*.tex
+
+# Publish only the three classical manuscript figures; keep all other
+# generated figures, tables, notebooks, and diagnostics on this machine.
+/output/*
+!/output/pdf/
+!/output/png/
+/output/pdf/*
+/output/png/*
+!/output/pdf/free_energy_benchmarks.pdf
+!/output/pdf/ising_fig2.pdf
+!/output/pdf/ising_alpha.pdf
+!/output/png/free_energy_benchmarks.png
+!/output/png/ising_fig2.png
+!/output/png/ising_alpha.png

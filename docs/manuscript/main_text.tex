@@ -1,0 +1,36 @@
+% Replace the previous unnormalized objective and alpha=1 discussion.
+% Requires amsmath and amssymb. Integration instructions: preview.tex.
+
+After entanglement filtering, let $A$ denote the open $2\times2$
+plaquette and $B(S)$ its eight-tensor loop approximation, parametrized
+by one three-leg tensor $S$ and its symmetry-related copies.
+We minimize
+\begin{equation}
+  \mathcal C(S)=
+  \frac{\|B(S)-A\|_F^2}{\|A\|_F^2}
+  +\alpha\frac{|\Gamma_{\mathrm{env}}[B(S)-A]|^2}
+  {|\Gamma_{\mathrm{env}}A|^2}.
+  \label{eq:gtnr-cost}
+\end{equation}
+Here $\Gamma_{\mathrm{env}}$ is the CTMRG environment of the filtered
+target plaquette. The second term penalizes the first-order relative
+partition-function change associated with a plaquette replacement,
+while the local term controls the deformation of the plaquette itself.
+The objective is invariant under a common rescaling of $A$ and $B$,
+or a rescaling of the environment.
+We hold the environment fixed during each loop optimization and
+recompute it at the next RG scale. Preconditioned L-BFGS minimizes
+Eq.~\eqref{eq:gtnr-cost} using analytic gradients; numerical details
+are given in Appendix~\ref{app:gtnr-methods}.
+
+We use $\alpha=10$ unless otherwise stated and obtain the matched local
+Loop-TNR control by setting $\alpha=0$.
+At $\chi=\chi_{\mathrm{env}}=16$, the critical Ising and six-vertex ice
+free-energy errors are $5.58\times10^{-10}$ per spin and
+$4.42\times10^{-7}$ per vertex, respectively
+[Fig.~\ref{fig:free-energy-benchmarks}].
+The $\chi=\chi_{\mathrm{env}}=24$ Ising flow retains an approximately
+critical spectrum through 40 RG steps, with a small late-scale drift
+[Fig.~\ref{fig:ising-tnr-spectrum}].
+These results use fixed optimization budgets; their residuals and
+budget dependence are reported in the Appendix.

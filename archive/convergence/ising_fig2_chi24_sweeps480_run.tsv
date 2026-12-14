@@ -1,0 +1,2 @@
+alpha	beta	chi	chi_env	steps	opt_maxiter	gradtol	ctm_maxiter	ctm_tol	free_energy	exact	signed_error	abs_error	rel_error	last_change	opt_unconverged	ctm_unconverged	julia_threads	blas_threads
+10.0	0.4406867935097715	24	24	40	600	5.0e-8	480	1.0e-7	-2.1096511445713078	-2.109651144608207	3.68993724464417e-11	3.68993724464417e-11	1.7490746060431925e-11	3.277378368693462e-13	35	34	8	1

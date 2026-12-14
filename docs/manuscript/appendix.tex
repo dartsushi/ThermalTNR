@@ -1,0 +1,237 @@
+% Insert after the manuscript's existing \appendix command.
+% Requires amsmath, amssymb, graphicx, and the supplied bibliography entries.
+% Existing bibliography keys can replace the four supplied keys.
+% PRL suppresses section numbers by default; number the appendix for references.
+\setcounter{secnumdepth}{2}
+
+\section{GlobalTNR implementation and numerical protocol}
+\label{app:gtnr-methods}
+
+\subsection{Loop fit and objective normalization}
+
+Entanglement filtering and the initial loop decomposition follow
+the Loop-TNR construction~\cite{Yang2017LoopTNR} available in
+TNRKit. The filtered $2\times2$ plaquette $A$ has eight external
+legs. Its approximation $B(S)$ consists of eight three-leg tensors
+related by spatial rotations and reflections, leaving one independent
+real tensor $S$ to optimize. Four optimized three-leg tensors are
+then contracted to form the next coarse tensor. Each RG step
+reduces the number of sites by a factor of two. Filtering and
+loop-projector iterations have a cap of 100 and a convergence
+tolerance of $10^{-12}$; the initial loop split uses an intermediate
+dimension up to $2\chi$ before truncation to $\chi$.
+
+The parameter $\alpha$ refers throughout to the relative-normalized
+objective in Eq.~\eqref{eq:gtnr-cost}. Multiplying that equation by
+$\|A\|_F^2$ gives an unnormalized local residual with environment
+coefficient
+\begin{equation}
+  \alpha_{\mathrm{eff}}
+  =\alpha\frac{\|A\|_F^2}{|\Gamma_{\mathrm{env}}A|^2}.
+  \label{eq:gtnr-alpha-convention}
+\end{equation}
+Weights in different normalization conventions require this
+conversion; $\alpha_{\mathrm{eff}}$ can vary between RG scales
+even at fixed $\alpha$.
+The local control uses identical filtering, initialization,
+symmetry constraints, optimization, and RG depth, with
+$\alpha=0$ and CTMRG omitted.
+
+\subsection{Environment construction}
+
+We construct a reflection-related $2\times2$ cell from the filtered
+target tensor and approximate its infinite surroundings by four
+corners and eight edge tensors, following the corner-and-edge
+representation of CTM-based global
+renormalization~\cite{Morita2021CTM}.
+Filtering can produce different gauges on the inner and outer legs;
+the four reflected tensors are therefore retained explicitly.
+The boundary is initialized afresh at every RG scale in a
+symmetry-preserving sector. Each sweep enlarges the four quadrants,
+obtains truncation bases from singular-value decompositions, and
+updates the corners and edges. Truncation retains at most
+$\chi_{\mathrm{env}}$ states with an additional absolute singular-value
+cutoff of $10^{-14}$. Corners and edges are normalized after updating.
+
+For the diagonal corner spectrum $C_p^{(s)}$ at position $p$ after
+sweep $s$, we use
+\begin{align}
+  \rho_p^{(s)}&=
+  \frac{[C_p^{(s)}]^4}{\operatorname{tr}([C_p^{(s)}]^4)},\nonumber\\
+  \epsilon_{\mathrm{CTM}}^{(s)}&=
+  \max_p\|\rho_p^{(s)}-\rho_p^{(s-1)}\|_F
+  \leq10^{-7}.
+  \label{eq:gtnr-ctm-residual}
+\end{align}
+An iteration changing a retained symmetry-sector space is treated
+as unconverged. The default cap is 160 sweeps per RG step.
+The boundary defines the scalar linear functional
+$\Gamma_{\mathrm{env}}$ acting on an open plaquette and remains
+fixed throughout the inner loop fit. Gradients act on the loop
+tensors with this fixed environment. The environment is recomputed
+from the next filtered target at the next RG scale.
+Thus, each local decomposition incorporates information from
+the infinite surrounding network; tensors at different RG scales
+are not varied jointly.
+
+\subsection{Analytic gradient and preconditioner}
+
+For real tensors, reflection symmetry reduces the required closed
+contractions to products of the form
+\begin{equation}
+  \Phi(Q)=\operatorname{tr}[(QQ^\dagger)^2],\qquad
+  \nabla_Q\Phi=4QQ^\dagger Q.
+\end{equation}
+We evaluate the objective and its analytic gradient by reverse
+contractions without constructing the dense eight-leg plaquette.
+The gradient includes every symmetry-related copy of $S$.
+
+The preconditioner is constructed once from the initial loop.
+Removing one tensor leaves an open seven-site chain
+$E_{\mathbf j;ab}$, where $a,b$ are the exposed virtual bonds and
+$\mathbf j$ collects the seven external indices. Its normal matrix is
+\begin{equation}
+  M_{ab,a'b'}=
+  \sum_{\mathbf j}E_{\mathbf j;ab}^{*}E_{\mathbf j;a'b'}.
+  \label{eq:gtnr-normal-matrix}
+\end{equation}
+This matrix is evaluated by contracting seven double tensors and
+is Hermitized numerically. For a gradient reshaped as
+$g_{i,(ab)}$, the preconditioner applies
+\begin{equation}
+  g_{\mathrm{prec}}=
+  \|M\|_F\,g\bigl(M+\eta I\bigr)^{-1},\qquad
+  \eta=10^{-6}\|M\|_F.
+  \label{eq:gtnr-preconditioner}
+\end{equation}
+Here $i$ is the remaining external index of $S$.
+The regularized inverse rescales the two virtual-bond directions,
+including their correlations within each symmetry block. It is a
+sitewise approximation to the curvature of the fit and is held
+fixed during optimization. L-BFGS uses memory 10, at most
+600 iterations, and gradient-norm tolerance $5\times10^{-8}$.
+
+\subsection{Symmetry and model conventions}
+
+The Ising benchmarks use zero field, nearest-neighbor coupling
+$J=1$, $k_{\mathrm B}=1$, and $\mathbb Z_2$-symmetric tensors
+represented by \texttt{Z2Irrep}. The critical temperature is
+$T_c=2/\ln(1+\sqrt2)$; the reference free energy is the
+thermodynamic-limit Onsager solution~\cite{Onsager1944}.
+The temperature scan consists of independent solves at
+$T/T_c=0.994,0.996,\ldots,1.006$.
+
+For six-vertex ice we set $a=b=c=1$, $\beta=1$, and use
+\texttt{CU1Irrep}. Every compared algorithm starts from the same
+exactly contracted $2\times2$ block of microscopic vertices.
+This blocking admits a neutral boundary channel. We divide the
+free energy per input block by four to obtain the value per vertex,
+whose exact reference is~\cite{Lieb1967Ice}
+\begin{equation}
+  f_{\mathrm{ex}}=-\frac32\ln\frac43.
+\end{equation}
+Reflections implement physical charge conjugation: they exchange
+the two states of a charged doublet and act with a minus sign on
+the reflection-odd neutral singlet. This action is used consistently
+in filtering, CTMRG reflections, and loop assembly.
+The caps $\chi$ and $\chi_{\mathrm{env}}$ count total states across
+all symmetry sectors, including both states of each charged doublet.
+
+\subsection{Free energy and comparison algorithms}
+
+Let $n_0$ be the Frobenius norm removed from the microscopic input
+tensor, $n_r$ the norm removed after RG step $r$, and
+$\widehat T_N$ the normalized tensor after $N$ steps. For the loop
+algorithms we evaluate
+\begin{equation}
+  -\beta f_N^{\mathrm{input}}=
+  \sum_{r=0}^{N}2^{-r}\ln n_r
+  +\frac{\ln Z_{2\times2}(\widehat T_N)}{4\,2^N}.
+  \label{eq:gtnr-free-energy}
+\end{equation}
+The terminal contraction is a periodic square of four coarse
+tensors. For six-vertex ice,
+$f_N=f_N^{\mathrm{input}}/4$; for Ising,
+$f_N=f_N^{\mathrm{input}}$. All displayed errors are absolute,
+$|f_N-f_{\mathrm{ex}}|$, per original spin or vertex.
+
+The free-energy comparison and weight scan use
+$\chi=\chi_{\mathrm{env}}=16$ for GlobalTNR. TRG, BTRG with
+$k=-1/2$, and both loop variants use 40 steps with an area factor
+of two per step. HOTRG and GTRG use 20 steps with an area factor
+of four, giving the same accumulated area factor $2^{40}$.
+GTRG denotes TNRKit's CTM-HOTRG implementation: its initial
+environment has a 10\,000-sweep cap and tolerance $10^{-11}$,
+followed by 31 environment updates per RG step.
+The standalone CTM calculation uses a 10\,000-sweep cap and
+normalized corner-density-spectrum tolerance $10^{-12}$.
+
+All calculations use Float64 arithmetic, eight Julia threads,
+and one BLAS thread, with Julia 1.12.0-beta3, TNRKit 0.8.0 at
+revision \texttt{d72b76d}, TensorKit 0.17.3, and OptimKit 0.5.1.
+Checks include independent dense plaquette contractions,
+finite-difference gradients, exact finite environments, and
+periodic partition functions. The six-vertex checks give
+$Z_{2\times2}=18$, $Z_{4\times4}=2970$, and
+$Z_{8\times8}=2\,901\,094\,068\,042$.
+
+\subsection{Iteration budgets and weight dependence}
+
+The reported data are results at the stated finite solver budgets.
+For critical Ising at $\chi=16$ and $\alpha=10$, 35 of 40 loop
+fits exceed the gradient tolerance and 38 environment solves
+exceed the CTMRG tolerance. For six-vertex ice the counts are
+3 and 8. The corresponding absolute free-energy errors are
+$5.58\times10^{-10}$ and $4.42\times10^{-7}$.
+Small late-RG changes in the accumulated free energy do not
+establish convergence of every inner solve: those steps carry
+the decreasing weights $2^{-r}$ in Eq.~\eqref{eq:gtnr-free-energy}.
+
+The weight scan uses the same microscopic starting tensor and
+solver settings at all 13 weights: $0$, $0.25$, $0.5$, $1$,
+$2$, $4$, $6$, $8$, $10$, $12$, $16$, $24$, and $32$.
+At the 160-sweep CTM cap the smallest sampled error is
+$1.21\times10^{-10}$ at $\alpha=6$, while $\alpha=10$ gives
+$5.58\times10^{-10}$. Raising only the CTM cap to 480 changes
+these errors to $2.39\times10^{-9}$ and $1.79\times10^{-9}$,
+respectively. Thus the dependence on $\alpha$ is nonmonotonic
+and sensitive to the finite solver budget.
+
+\subsection{Ising CFT spectrum}
+
+We measure transfer spectra from the normalized tensor at each
+of 40 RG steps, using $\alpha=10$ and
+$\chi=\chi_{\mathrm{env}}=24$.
+For square isotropy, the normalization strip has height and
+circumference $(2,2)$, while the tilted strip has
+$(\sqrt2,2\sqrt2)$, in coarse-lattice units. Both transfer
+geometries contain four tensors. Let $\lambda_2$ and $\lambda_4$
+be their even-sector vacuum eigenvalues, respectively, and
+$\lambda_j$ an eigenvalue of the tilted strip. We evaluate
+\begin{align}
+  c&=-\frac{12}{\pi}
+    \ln\left|\frac{\lambda_4}{\lambda_2}\right|,\nonumber\\
+  \Delta_j&=-\frac1\pi
+    \ln\left|\frac{\lambda_j}{\lambda_4}\right|.
+  \label{eq:gtnr-cft}
+\end{align}
+The equal tensor counts cancel the bulk normalization in the
+vacuum ratio. Up to 25 nonzero eigenvalues are retained in each
+$\mathbb Z_2$ sector. Blocks of dimension at most 128 are
+diagonalized directly; larger blocks use seeded Arnoldi iterations
+with tolerance $2\times10^{-12}$. Residuals are measured after
+scaling the transfer operator by $\lambda_2$; all retained
+eigenpairs must satisfy a residual of at most $10^{-9}$.
+
+With the 160-sweep CTM cap, step 20 gives $c=0.5000061$ and
+$\Delta_\sigma=0.1250044$, while step 40 gives $c=0.4998096$
+and $\Delta_\sigma=0.1299598$. The final free-energy error is
+$1.77\times10^{-10}$. The gradient and CTMRG tolerances are
+missed at 35 and 40 steps, respectively; the largest retained
+eigenvalue residual is $9.8\times10^{-13}$.
+Increasing only the CTM cap to 480 reduces the free-energy error
+to $3.69\times10^{-11}$ but gives $c=0.4993589$ and
+$\Delta_\sigma=0.1340768$ at step 40.
+Figure~\ref{fig:ising-tnr-spectrum} displays the 160-sweep data;
+free-energy accuracy and late-scale spectrum stability respond
+differently to this change in solver budget.
