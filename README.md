@@ -4,39 +4,20 @@ Code, measured data, editable notebooks, and checks for the Ising and
 six-vertex figures. The environment-weighted Loop-TNR implementation
 is in [`src/EnvironmentTNR.jl`](src/EnvironmentTNR.jl).
 
-## Setup
-
-The calculations were made with Julia **1.12.0-beta3**, TNRKit **0.8.0** at
-commit `d72b76dd51dc6d8aaae86d1519528342c51d0861`, TensorKit **0.17.3**, and
-OptimKit **0.5.1**. The plotting environment was Python **3.12.9**.
-
-From this directory:
-
-```sh
-python3 -m pip install -r requirements.txt
-python3 reproduce.py setup
-python3 reproduce.py check
-python3 reproduce.py figures
-```
-
-Setup fetches the pinned [TNRKit source](https://github.com/dartsushi/ThermalTNRKit.jl)
-into the ignored `.dependencies/TNRKit/` directory. To use an existing
-checkout instead, pass `--tnrkit-path /path/to/ThermalTNRKit.jl`; its files
-are left untouched. With the Julia packages already installed, add
-`--offline`. The exact revision and source checks are recorded in
-[`scripts/setup.jl`](scripts/setup.jl).
-Use `python3 reproduce.py --julia /path/to/julia ...` if Julia is not on `PATH`.
-The root Julia environment contains the numerical dependencies.
-
 ## Recreate the figures from the measured data
 
-This step needs Python only. Julia is required for numerical tests and
-fresh tensor-network calculations.
+From the root of the `global` checkout, use Julia **1.12** to install the plotting environment,
+validate the recorded measurements, and generate the manuscript figures.
 
 ```sh
-python3 reproduce.py validate
-python3 reproduce.py figures
+julia reproduce.jl setup --figures-only
+julia reproduce.jl validate
+julia reproduce.jl figures
 ```
+
+These commands run entirely in Julia, including on machines without a display.
+The first run compiles the plotting packages. Their versions are recorded in
+the [benchmark manifest](benchmarks/Manifest.toml).
 
 | Figure | Editable source | PDF |
 | --- | --- | --- |
@@ -44,28 +25,52 @@ python3 reproduce.py figures
 | Critical Ising CFT, chi=24, alpha=10, CTM cap 160 | [PRL notebook](benchmarks/prl_figures.ipynb) | [Ising spectrum](output/pdf/ising_fig2.pdf) |
 | Critical Ising alpha scan, chi=16, CTM cap 160 | [PRL notebook](benchmarks/prl_figures.ipynb) | [Alpha dependence](output/pdf/ising_alpha.pdf) |
 
-The figure command executes copies of the notebooks, preserving the editable
-sources and their styling. PDFs go to `output/pdf/`, PNG previews to
-`output/png/`, and executed notebook copies to `output/notebooks/`. It performs no tensor-network calculations.
-Use `--output-dir DIR` to write elsewhere. The public workflow covers only
-Ising and six-vertex ice; it requires no private simulation inputs.
+The `figures` command executes the [Julia notebook source](benchmarks/prl_figures.jl)
+with Literate and renders the plots with CairoMakie. It writes vector PDFs to
+`output/pdf/`, 300 dpi PNGs to `output/png/`, LaTeX Table I to
+`output/table1.tex`, and an executed Julia notebook to `output/notebooks/`.
+Use `--output-dir DIR` to save a draft. The default spectrum uses the
+160-sweep CTM cap. To plot the archived convergence control, pass
+`--spectrum-sweeps 480`.
+
+For interactive work, open [prl_figures.ipynb](benchmarks/prl_figures.ipynb)
+in Jupyter with a Julia 1.12 kernel and run the cells in order. Each figure
+has editable styles, named Makie axes, and an inline preview. The final cell
+exports your edits. If you need a kernel, run
+`julia -e 'using Pkg; Pkg.add("IJulia")'` from your usual Julia environment.
+Launch Jupyter from the repository root with `julia -e 'using IJulia; notebook(dir=pwd())'`.
+For changes you want the command line to pick up, edit
+`benchmarks/prl_figures.jl`. Regenerate the checked-in notebook with
+`julia --project=benchmarks benchmarks/render_notebook.jl --source`.
 
 ## Recalculate the Ising and six-vertex results
 
-All calculations use **8 Julia threads and 1 BLAS thread**, with stages run
-sequentially. New runs write to `results/reproduced/` and never replace the
-stored paper inputs in `benchmarks/`.
+The paper calculations used Julia **1.12.0-beta3**, TNRKit **0.8.0** at commit
+`d72b76dd51dc6d8aaae86d1519528342c51d0861`, TensorKit **0.17.3**, and
+OptimKit **0.5.1**. Setup uses Git and tar to fetch and unpack the [pinned TNRKit source](https://github.com/dartsushi/ThermalTNRKit.jl)
+into `.dependencies/TNRKit/` and instantiates the root numerical environment
+and the benchmark environment. To reuse a local clone, pass
+`--tnrkit-path /path/to/ThermalTNRKit.jl`. Add `--offline` if the packages
+and artifacts are already installed. Use `--numerics-only` on a compute node.
+The source checks are in [scripts/setup.jl](scripts/setup.jl).
 
 ```sh
-# Two full-budget GlobalTNR calculations: critical Ising and six-vertex ice.
-python3 reproduce.py calculate --tasks reference
-python3 reproduce.py compare
+julia reproduce.jl setup
 
-# Full paper calculations; considerably longer than the tests.
-python3 reproduce.py calculate --tasks table sweep alpha spectrum
-python3 reproduce.py validate --data-dir results/reproduced
-python3 reproduce.py figures --data-dir results/reproduced --output-dir results/reproduced/figures
+# Two full-budget GlobalTNR calculations, critical Ising and six-vertex ice
+julia reproduce.jl calculate --tasks reference
+julia reproduce.jl compare
+
+# Full paper dataset
+julia reproduce.jl calculate --tasks table sweep alpha spectrum
+julia reproduce.jl validate --data-dir results/reproduced
+julia reproduce.jl figures --data-dir results/reproduced --output-dir results/reproduced/figures
 ```
+
+The driver starts Julia with **8 threads and 1 BLAS thread** and runs the
+stages sequentially. New measurements go under `results/reproduced/`.
+Use `calculate --output-dir DIR` to choose another results directory.
+The notebook's optional calculation cell calls the same driver.
 
 The `reference` stage is also part of `table`; completed points are reused.
 Here alpha weights the relative-normalized objective defined in the
@@ -93,20 +98,20 @@ diagnostics are retained rather than interpreted as fully converged solves.
 ## Tests and layout
 
 ```sh
-python3 reproduce.py check --python-only
-julia --project=. --threads=8 test/runtests.jl
+julia reproduce.jl check              # data checks and numerical tests
+julia reproduce.jl check --data-only  # just the scientific-data checks
 ```
 
 The Julia tests compare the objective and gradient with independent dense
 contractions, CTM expectations with exact finite environments, periodic Ising
 and six-vertex partition functions, CFT strip normalization, and safe resume
-behavior. Python tests check all recorded inputs, the free-energy arithmetic,
-CFT eigenvalue normalization and thread metadata. They do not rerun the full parameter scans.
+behavior. The data checks verify the input hashes, free-energy arithmetic,
+CFT eigenvalue normalization, thread counts, and comparisons with fresh runs.
 
 | Directory | Contents |
 | --- | --- |
 | `src/` | Numerical implementation and package entry point |
-| `test/` | Julia numerical tests and Python scientific-data tests |
+| `test/` | Julia numerical and scientific-data tests |
 | `benchmarks/` | Paper calculation drivers, measured TSVs, plotting helpers, notebooks |
 | `scripts/` | Pinned dependency setup |
 | `output/` | Three manuscript PDFs and PNG previews; other generated files are local only |

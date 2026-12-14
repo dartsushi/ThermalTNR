@@ -9,7 +9,7 @@ The calculation uses zero field, isotropic nearest-neighbor coupling $J=1$, and 
 
 ## Manuscript figures
 
-Open the [plotting notebook](../benchmarks/prl_figures.ipynb) with a Python 3 kernel to edit the colors, markers, axis limits, legends and panel spacing. It reads the measured TSV files, previews each figure inline and exports the three PDFs in its final cell. The [REVTeX figure blocks](../benchmarks/prl_figures.tex) contain the captions and size the horizontal benchmark to the text width. The horizontal benchmark is 7 inches wide, and the spectrum and appendix plots are 3⅜ inches wide. [APS figure guidelines](https://journals.aps.org/authors/style-basics)
+Open the [plotting notebook](../benchmarks/prl_figures.ipynb) with a Julia 1.12 kernel to edit the colors, markers, axis limits, legends and panel spacing. It reads the measured TSV files, previews each figure inline and exports the three PDFs in its final cell. The [REVTeX figure blocks](../benchmarks/prl_figures.tex) contain the captions and size the horizontal benchmark to the text width. The horizontal benchmark is 7 inches wide, and the spectrum and appendix plots are 3⅜ inches wide. [APS figure guidelines](https://journals.aps.org/authors/style-basics)
 
 | Manuscript location | Figure |
 | --- | --- |
@@ -40,7 +40,7 @@ Run the following from the project root. The Julia driver resumes completed poin
 ```sh
 julia --project=. --threads=8 benchmarks/free_energy_comparison.jl table
 julia --project=. --threads=8 benchmarks/free_energy_comparison.jl sweep
-python3 benchmarks/plot_free_energy_comparison.py
+julia --project=benchmarks benchmarks/plot_free_energy_comparison.jl
 ```
 
 ## Critical Ising weight dependence and the Fig. 2 spectrum
@@ -70,11 +70,11 @@ Increasing only the CTM cap from 160 to 480 sweeps gave $c=0.4993589$, $\Delta_\
 julia --project=. --threads=8 benchmarks/critical_ising.jl alpha
 julia --project=. --threads=8 benchmarks/critical_ising.jl spectrum 24
 julia --project=. --threads=8 benchmarks/critical_ising.jl spectrum 24 10 480
-python3 benchmarks/plot_critical_ising.py
+julia --project=benchmarks benchmarks/plot_critical_ising.jl
 julia --project=. --threads=8 test/ising_transfer_spectrum.jl
 ```
 
-The Julia spectrum command accepts a bond dimension, an optional weight and a CTM sweep cap, for example `spectrum 24 10 480`. The Python spectrum command accepts `--chi 16` for the earlier bond dimension and `--ctm-sweeps 480` for the larger CTM cap. In the notebook, set `spectrum_chi` and `spectrum_sweeps` in the data-loading cell and rerun the spectrum and export cells. To re-extract the published reference coordinates, run `python3 benchmarks/extract_fig2.py /path/to/2508.05406v2.pdf` with Poppler installed.
+The Julia spectrum command accepts a bond dimension, an optional weight and a CTM sweep cap, for example `spectrum 24 10 480`. The Julia plotting command accepts `--chi 16` for the earlier bond dimension and `--ctm-sweeps 480` for the larger CTM cap. In the notebook, set `spectrum_chi` and `spectrum_sweeps` in the data-loading cell and rerun the spectrum and export cells. To re-extract the published reference coordinates, run `julia --project=benchmarks benchmarks/extract_fig2.jl /path/to/2508.05406v2.pdf`. The benchmark environment includes Poppler.
 
 ## Normalization convention
 
@@ -96,7 +96,7 @@ are held fixed. The environment is recomputed at the next RG scale.
 
 ## Run a calculation
 
-From the project root, start Julia with `julia --project=. --threads=8`. The paper environment is installed by `python3 reproduce.py setup`, which creates a pinned local TNRKit snapshot. The benchmarks used Julia 1.12.0-beta3, TNRKit 0.8.0 at commit `d72b76d`, TensorKit 0.17.3 and OptimKit 0.5.1. On a machine with the TNRKit checkout in a different location, load `Pkg` and set its path with `Pkg.develop(path="/path/to/ThermalTNRKit.jl")`.
+From the project root, start Julia with `julia --project=. --threads=8`. The paper environment is installed by `julia reproduce.jl setup`, which creates a pinned local TNRKit snapshot. The benchmarks used Julia 1.12.0-beta3, TNRKit 0.8.0 at commit `d72b76d`, TensorKit 0.17.3 and OptimKit 0.5.1. On a machine with the TNRKit checkout in a different location, pass `--tnrkit-path /path/to/ThermalTNRKit.jl` to setup.
 
 ```julia
 using LinearAlgebra, TensorKit, TNRKit
@@ -171,7 +171,7 @@ julia --project=. --threads=8 archive/exploration/ising.jl
 julia --project=. --threads=8 archive/exploration/ising.jl --convergence
 julia --project=. --threads=8 archive/exploration/ising.jl --ctm-trg
 julia --project=. --threads=8 test/environment_tnr.jl
-python3 archive/exploration/plot_ising.py
+julia --project=benchmarks archive/exploration/plot_ising.jl
 ```
 
-The benchmark commands write TSV to standard output. Passing bond dimensions after `ising.jl` selects a smaller sweep. The Matplotlib script reads the sweep and convergence TSV files. The tests check the weighted objective against an explicit eight-leg contraction, its gradient by finite differences, the CTM defect expectation against exact open-square transfer matrices, and the normalization against periodic 2×2 and 4×4 Ising lattices.
+The benchmark commands write TSV to standard output. Passing bond dimensions after `ising.jl` selects a smaller sweep. The CairoMakie script reads the sweep and convergence TSV files. The tests check the weighted objective against an explicit eight-leg contraction, its gradient by finite differences, the CTM defect expectation against exact open-square transfer matrices, and the normalization against periodic 2×2 and 4×4 Ising lattices.
