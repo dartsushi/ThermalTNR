@@ -21,6 +21,7 @@ See the [root instructions](../README.md) for individual stages and settings.
 | `ising_alpha.tsv` | 13 weights at the 160-sweep CTM cap |
 | `ising_fig2_chi24.tsv`, `ising_fig2_chi24_run.tsv` | Selected CFT spectrum and solver diagnostics |
 | `paper_data_sha256.json` | SHA-256 hashes of the four manuscript input files |
+| [`fig5/`](fig5/README.md) | Julia generator, native LoopTNR scan and notebook for Hubbard Figure 5 |
 
 The plotting notebook and command line accept `THERMALTNR_DATA_DIR`,
 `THERMALTNR_OUTPUT_DIR`, `THERMALTNR_SPECTRUM_CHI`, and

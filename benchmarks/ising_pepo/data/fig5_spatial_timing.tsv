@@ -1,0 +1,4 @@
+mu_plus	beta	chi_tau	chi_TNR	rg_steps	loop_sweeps	julia_threads	blas_threads	spatial_and_spectrum_s	result_file	sha256
+0.0	7.0	12	32	13	12	8	2	27.611185042	results/fig5/mu0.0_beta7.0.jld2	9791ef031a5c8c099a43558e3bddc0a1d2a7e13503bb4edb902ac4015e11b46b
+0.15	7.0	12	32	13	12	8	2	28.018343292	results/fig5/mu0.15_beta7.0.jld2	22e95bfe1bafac1256c5cae9960c0348183481ae757a1d99cac45298a11687d9
+0.3	7.0	12	32	13	12	8	2	28.720075375	results/fig5/mu0.3_beta7.0.jld2	b19436cf38d0167192256e2e3642f54f855be4310ada8784d4e60e0f10f4ce04

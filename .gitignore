@@ -25,6 +25,11 @@ output/notebooks/
 /archive/cleanup_manifest.json
 /docs/manuscript/hubbard_*.tex
 
+# Exploratory runs and manuscript working files.
+/benchmarks/fig5/investigation/
+/benchmarks/fig5/sources.toml
+/benchmarks/ising_pepo/referee_response.*
+
 # Publish only the three classical manuscript figures; keep all other
 # generated figures, tables, notebooks, and diagnostics on this machine.
 /output/*
