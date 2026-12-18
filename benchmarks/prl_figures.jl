@@ -50,14 +50,17 @@ data.counts
 #
 # Panel (a) shows the seven temperatures from 0.994 Tc to 1.006 Tc.
 # Panel (b) shows the absolute error per original site at critical Ising and
-# square ice. Edit a series style or use the named Makie axes to adjust limits.
+# square ice. At the 7-inch manuscript width, sizes below are in points.
+# Adjust the two legends and the numerical annotations independently of the
+# axis labels. Both panels use α = 10 for GlobalTNR.
 
 sweep_styles = copy(PaperFigures.SWEEP_STYLES)
 sweep_styles["GlobalTNR"] = (color="#A52E48", marker=:cross, linestyle=:solid)
 table_styles = copy(PaperFigures.TABLE_STYLES)
 table_styles["Square ice"] = (color="#A24E2C", marker=:diamond, linestyle=:dash)
 fig_main, (temperature_axis, method_axis) = PaperFigures.benchmark_figure(data.points;
-    sweep_styles, table_styles, label_values=true, size=(504, 234), ylimits=(1e-10, 8e-4))
+    sweep_styles, table_styles, label_values=true, size=(504, 186), ylimits=(1e-10, 9.8e-4),
+    label_size=13, tick_size=12, method_size=10, legend_size=10, value_size=10.4)
 fig_main
 
 # ## Figure 2 · Critical Ising spectrum

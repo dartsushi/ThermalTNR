@@ -1,0 +1,1136 @@
+date = "2026-12-15"
+note = "Fresh native LoopTNR measurements from the available evolved PEPOs. Manuscript mu_plus=0 curve has a documented discrepancy; this table preserves actual results."
+run_sha256 = "1e3d7d82001100e1b4ca4b237647da79fdc4a088d7ac93129b224eccb6a8c654"
+summary_sha256 = "6ea7214516004da0614714fe7f166cc0f8cc9afbc1dd076bddc2bbf18f3fadc9"
+
+[inputs."0.0"]
+filename = "BKT_U_4.0_h_0.5_plus_0.0_D_12.jld2"
+sha256 = "810984f696148f832b39da3d24f61bb469d247d52259d7b029591788bacb34b3"
+
+[inputs."0.15"]
+filename = "BKT_U_4.0_h_0.5_plus_0.15_D_12.jld2"
+sha256 = "52121df452ea35cc25019fa629a3580169146e34cbaa21933a6b46e3a45a7ec7"
+
+[inputs."0.3"]
+filename = "BKT_U_4.0_h_0.5_plus_0.3_D_12.jld2"
+sha256 = "8c1142281e09ac1486fccf3e1a67eaece52ca8b1f1b72e39a4cba0268f0eb240"
+
+[original_script_check]
+beta = 6.8
+c_absolute_difference = 0.0
+current_c = 0.9976000093454097
+lognorm_absolute_difference = 0.0
+maximum_sector_dimension_difference = 0.0
+mu = 0.0
+number_of_dimensions = 750
+number_of_sectors = 34
+original_c = 0.9976000093454097
+rg_step = 13
+
+[[points]]
+beta = 4.0
+elapsed_seconds = 9.363145167
+failure = ""
+file = "mu0.0_beta4.0.jld2"
+mu = 0.0
+sha256 = "06863f4952c2949e13876cd68d8f0e4df2b48d402f31dd7357eefe1838e487d2"
+valid = true
+warning = ""
+[[points]]
+beta = 4.1
+elapsed_seconds = 10.099168833
+failure = ""
+file = "mu0.0_beta4.1.jld2"
+mu = 0.0
+sha256 = "4bab5d1883e7ca807e9602e028aae91673620b807e8b575b8f48354f08a92cca"
+valid = true
+warning = ""
+[[points]]
+beta = 4.2
+elapsed_seconds = 10.566169958
+failure = ""
+file = "mu0.0_beta4.2.jld2"
+mu = 0.0
+sha256 = "4fca8fc5ecc62ba78df51b66451e904f2cb667e909e5c5d8f5962b794e5e9185"
+valid = true
+warning = ""
+[[points]]
+beta = 4.3
+elapsed_seconds = 11.6476145
+failure = ""
+file = "mu0.0_beta4.3.jld2"
+mu = 0.0
+sha256 = "42824934252347c384e5c018fbc2590625558d5c9d74644a3f695897ad4a44bb"
+valid = true
+warning = ""
+[[points]]
+beta = 4.4
+elapsed_seconds = 13.899002667
+failure = ""
+file = "mu0.0_beta4.4.jld2"
+mu = 0.0
+sha256 = "59fc3932fd2fddb4afa8baaea24866c14eb8fd8d3baa2adaff2a9b664e3caef4"
+valid = true
+warning = ""
+[[points]]
+beta = 4.5
+elapsed_seconds = 15.306784625
+failure = ""
+file = "mu0.0_beta4.5.jld2"
+mu = 0.0
+sha256 = "c2b313a08ae99edc982029440e45e7e7a89df574c3fb66ce86b8a889db9a324c"
+valid = true
+warning = ""
+[[points]]
+beta = 4.6
+elapsed_seconds = 15.53552025
+failure = ""
+file = "mu0.0_beta4.6.jld2"
+mu = 0.0
+sha256 = "466536d3aaf8837ca65c4ba108d5e78f6bc22063b034be4ffe908fbaae6345a3"
+valid = true
+warning = ""
+[[points]]
+beta = 4.7
+elapsed_seconds = 16.259953292
+failure = ""
+file = "mu0.0_beta4.7.jld2"
+mu = 0.0
+sha256 = "a7f670807144ae8bc8eeabb11ff821a5f5a9b1d2c4fd9bd27cd5df1d7fb8b5d7"
+valid = true
+warning = ""
+[[points]]
+beta = 4.8
+elapsed_seconds = 16.981322458
+failure = ""
+file = "mu0.0_beta4.8.jld2"
+mu = 0.0
+sha256 = "4c7b789304e13205071e94900205efb4fc43b5ac47b403e13fc19ac583b2bdc1"
+valid = true
+warning = ""
+[[points]]
+beta = 4.9
+elapsed_seconds = 18.311195833
+failure = ""
+file = "mu0.0_beta4.9.jld2"
+mu = 0.0
+sha256 = "db2a6c4a81d44d3e451a833a721879aa96c3b4f933a13fed0f7ddc3110f2a3b1"
+valid = true
+warning = ""
+[[points]]
+beta = 5.0
+elapsed_seconds = 20.702454583
+failure = ""
+file = "mu0.0_beta5.0.jld2"
+mu = 0.0
+sha256 = "704087fb07fa65323bf8986bf9c0a0190b9232678ed97465f985e618fd3ca83e"
+valid = true
+warning = ""
+[[points]]
+beta = 5.1
+elapsed_seconds = 21.046547708
+failure = ""
+file = "mu0.0_beta5.1.jld2"
+mu = 0.0
+sha256 = "cef1d5f9e1fc4c3d480d58a769d9f2ae43ebef6a9eba6957b215467c878bdaae"
+valid = true
+warning = ""
+[[points]]
+beta = 5.2
+elapsed_seconds = 22.215026875
+failure = ""
+file = "mu0.0_beta5.2.jld2"
+mu = 0.0
+sha256 = "e4f8debcfe2551aff7f2ac09b754cffc125b8ed5ff672b68e8a46a1b9bc0a5d3"
+valid = true
+warning = ""
+[[points]]
+beta = 5.3
+elapsed_seconds = 23.060766875
+failure = ""
+file = "mu0.0_beta5.3.jld2"
+mu = 0.0
+sha256 = "32ff9633649d5a83c05a614dfb405cb4c93a8cd0dc45253f3767827e667bd628"
+valid = true
+warning = ""
+[[points]]
+beta = 5.4
+elapsed_seconds = 24.067470042
+failure = ""
+file = "mu0.0_beta5.4.jld2"
+mu = 0.0
+sha256 = "8d5e2bb5024a235b1b2e98c34fd54c01e356dc2f6e86ed521edf80e7565e0b96"
+valid = true
+warning = ""
+[[points]]
+beta = 5.5
+elapsed_seconds = 28.429915375
+failure = ""
+file = "mu0.0_beta5.5.jld2"
+mu = 0.0
+sha256 = "270bdd2295aa67663e547f2264802e9f8a3e37d5989ed4af9c1a4a2072fa726f"
+valid = true
+warning = ""
+[[points]]
+beta = 5.6
+elapsed_seconds = 27.515891833
+failure = ""
+file = "mu0.0_beta5.6.jld2"
+mu = 0.0
+sha256 = "18cd03a1872d54cac2f032d497b3e08b29d817a3f04d2c7da9dc4d270745c779"
+valid = true
+warning = ""
+[[points]]
+beta = 5.7
+elapsed_seconds = 27.766943084
+failure = ""
+file = "mu0.0_beta5.7.jld2"
+mu = 0.0
+sha256 = "f2e72c43dab517f6e3a735b19b3e233d390fbb274abf7d8a78f43accbd6a9b61"
+valid = true
+warning = ""
+[[points]]
+beta = 5.8
+elapsed_seconds = 28.297398041
+failure = ""
+file = "mu0.0_beta5.8.jld2"
+mu = 0.0
+sha256 = "ae697dd6c9cc480306b81c5d770fe0739bc6dbea3bc977310807aa628053487e"
+valid = true
+warning = ""
+[[points]]
+beta = 5.9
+elapsed_seconds = 29.748449
+failure = ""
+file = "mu0.0_beta5.9.jld2"
+mu = 0.0
+sha256 = "9bc80eae6c2a349ecc99d0cc3acbb8282fea48b68690537b2dab3814779eb550"
+valid = true
+warning = ""
+[[points]]
+beta = 6.0
+elapsed_seconds = 30.248767667
+failure = ""
+file = "mu0.0_beta6.0.jld2"
+mu = 0.0
+sha256 = "79e91947265cb4cb30ea00af9b7d224eb0b694f404d8ad04649e1d69f9b40b44"
+valid = true
+warning = ""
+[[points]]
+beta = 6.1
+elapsed_seconds = 36.071693208
+failure = ""
+file = "mu0.0_beta6.1.jld2"
+mu = 0.0
+sha256 = "47f7aede51cd128abcabde1f858dd9fb7ed45029ab9cca0f0aee1a4d4378e25a"
+valid = true
+warning = ""
+[[points]]
+beta = 6.2
+elapsed_seconds = 40.50974825
+failure = ""
+file = "mu0.0_beta6.2.jld2"
+mu = 0.0
+sha256 = "cebdfa49f6bdd8dc4f7e47142a16cc49209c9bfd240c7df099f0a6e319a7cdb9"
+valid = true
+warning = ""
+[[points]]
+beta = 6.3
+elapsed_seconds = 36.851115583
+failure = ""
+file = "mu0.0_beta6.3.jld2"
+mu = 0.0
+sha256 = "fb8e38f856692537d3a85839d7ad52c883f6c232233a7a7616df4937ca4adb4c"
+valid = true
+warning = ""
+[[points]]
+beta = 6.4
+elapsed_seconds = 47.057345917
+failure = ""
+file = "mu0.0_beta6.4.jld2"
+mu = 0.0
+sha256 = "73b1b979caa00bc39ccc49be178ced655536ca0dc3d3b4111b754ca726b9cace"
+valid = true
+warning = ""
+[[points]]
+beta = 6.5
+elapsed_seconds = 37.994907208
+failure = ""
+file = "mu0.0_beta6.5.jld2"
+mu = 0.0
+sha256 = "88189e62f51e08ef17eab1525a207e8413a32f6c7ccdd78ad6ae2c53d360a0a7"
+valid = true
+warning = ""
+[[points]]
+beta = 6.6
+elapsed_seconds = 40.826332708
+failure = ""
+file = "mu0.0_beta6.6.jld2"
+mu = 0.0
+sha256 = "5cbcae4b221b21c8445b957d6a76001bf48e34bd7a966ec109ce0d353b46a8f0"
+valid = true
+warning = ""
+[[points]]
+beta = 6.7
+elapsed_seconds = 39.128888583
+failure = ""
+file = "mu0.0_beta6.7.jld2"
+mu = 0.0
+sha256 = "e01cbcc6e9dd75ed2b6df1ef5e430fdc4f70d9ed8da5a9c5b0990424401acfe6"
+valid = true
+warning = ""
+[[points]]
+beta = 6.8
+elapsed_seconds = 110.991286
+failure = ""
+file = "mu0.0_beta6.8.jld2"
+mu = 0.0
+sha256 = "112cf6e96177da29ce6be3bb8c3c30082c72ff81e5da25499b943a7766669078"
+valid = true
+warning = ""
+[[points]]
+beta = 6.9
+elapsed_seconds = 30.493985166
+failure = ""
+file = "mu0.0_beta6.9.jld2"
+mu = 0.0
+sha256 = "6f4b809247e257b48e9fefb8c0460e352bbb18f91d1387395473b4103bc882e2"
+valid = true
+warning = ""
+[[points]]
+beta = 7.0
+elapsed_seconds = 27.611185042
+failure = ""
+file = "mu0.0_beta7.0.jld2"
+mu = 0.0
+sha256 = "9791ef031a5c8c099a43558e3bddc0a1d2a7e13503bb4edb902ac4015e11b46b"
+valid = true
+warning = ""
+[[points]]
+beta = 7.1
+elapsed_seconds = 28.120689167
+failure = ""
+file = "mu0.0_beta7.1.jld2"
+mu = 0.0
+sha256 = "a6d0f2323dc1d0639679a9a370809f7a3354afd1b2d7f2468fa4a12a6910c993"
+valid = true
+warning = ""
+[[points]]
+beta = 7.2
+elapsed_seconds = 27.635421125
+failure = ""
+file = "mu0.0_beta7.2.jld2"
+mu = 0.0
+sha256 = "8f9853e2c494dbee97609f5afbb76ada9b60928d853766e3d695d3935c124735"
+valid = true
+warning = ""
+[[points]]
+beta = 7.3
+elapsed_seconds = 30.0065955
+failure = ""
+file = "mu0.0_beta7.3.jld2"
+mu = 0.0
+sha256 = "f437c8d1d9a9602d99da13f5afa996adc0360c3920cd6264e6a71710b5db9338"
+valid = true
+warning = ""
+[[points]]
+beta = 7.4
+elapsed_seconds = 27.812791875
+failure = ""
+file = "mu0.0_beta7.4.jld2"
+mu = 0.0
+sha256 = "de245777c314184269cbed00726014cba1c68cff3adda3d36c7be59f744607b1"
+valid = true
+warning = ""
+[[points]]
+beta = 7.5
+elapsed_seconds = 27.285719
+failure = ""
+file = "mu0.0_beta7.5.jld2"
+mu = 0.0
+sha256 = "77b4e9439cc2b49df28551c9eef4ccf761ef99f421c2aa41e59bd6b75b26c7c4"
+valid = true
+warning = ""
+[[points]]
+beta = 7.6
+elapsed_seconds = 27.700091541
+failure = ""
+file = "mu0.0_beta7.6.jld2"
+mu = 0.0
+sha256 = "fbd807f660250822d4b0ab2eb0133818406ea0c74ebbfdba0470f1e31d35b2ea"
+valid = true
+warning = ""
+[[points]]
+beta = 7.7
+elapsed_seconds = 27.474703625
+failure = ""
+file = "mu0.0_beta7.7.jld2"
+mu = 0.0
+sha256 = "af31ff8071a6c7a2705f94e9087b311d2e32a14b4ec2a9550dd7de6e7302fc9b"
+valid = true
+warning = ""
+[[points]]
+beta = 7.8
+elapsed_seconds = 27.861318125
+failure = ""
+file = "mu0.0_beta7.8.jld2"
+mu = 0.0
+sha256 = "32c00e746e8f577d0da30672b0c816f8e3b1baea52c336e8b150d54ce3b9fb30"
+valid = true
+warning = ""
+[[points]]
+beta = 7.9
+elapsed_seconds = 27.861143125
+failure = ""
+file = "mu0.0_beta7.9.jld2"
+mu = 0.0
+sha256 = "5d23b19f6d1a4081d6b0db6e414d7cd365ef15cef4c341ff202741c620abe54a"
+valid = true
+warning = ""
+[[points]]
+beta = 8.0
+elapsed_seconds = 24.581699459
+failure = ""
+file = "mu0.0_beta8.0.jld2"
+mu = 0.0
+sha256 = "487c6dff0d012d98e3e8843f564739991e72d9f77ab149c3530ca61be4ad668a"
+valid = true
+warning = ""
+[[points]]
+beta = 4.0
+elapsed_seconds = 9.712141125
+failure = ""
+file = "mu0.15_beta4.0.jld2"
+mu = 0.15
+sha256 = "bc064696951f6468829e363e5e525be495c644ccfd713b13feb132a2bd37f18e"
+valid = true
+warning = ""
+[[points]]
+beta = 4.1
+elapsed_seconds = 9.337540166
+failure = ""
+file = "mu0.15_beta4.1.jld2"
+mu = 0.15
+sha256 = "c0697d8cc86f4c03af3d5bca7247ec4c727849bb5781ea1bebdd0b06e4e4f212"
+valid = true
+warning = ""
+[[points]]
+beta = 4.2
+elapsed_seconds = 11.071271083
+failure = ""
+file = "mu0.15_beta4.2.jld2"
+mu = 0.15
+sha256 = "a5383d1beccc9d2a3b8662839dff8fdd37548bdddb15a2af16d621444fb522b2"
+valid = true
+warning = ""
+[[points]]
+beta = 4.3
+elapsed_seconds = 10.513284459
+failure = ""
+file = "mu0.15_beta4.3.jld2"
+mu = 0.15
+sha256 = "768bfcb138815a730766f072a91a61db118407af19c94c06db9516e1d1f26612"
+valid = true
+warning = ""
+[[points]]
+beta = 4.4
+elapsed_seconds = 14.166113625
+failure = ""
+file = "mu0.15_beta4.4.jld2"
+mu = 0.15
+sha256 = "015fcf7b64481fec7f602724bb757195aebfe637d53f57a1646d8a5290a13449"
+valid = true
+warning = ""
+[[points]]
+beta = 4.5
+elapsed_seconds = 15.314048375
+failure = ""
+file = "mu0.15_beta4.5.jld2"
+mu = 0.15
+sha256 = "6c88803de235675fe0d264f0f8fe6dd9504fe76555c99ddbad038790bf789eee"
+valid = true
+warning = ""
+[[points]]
+beta = 4.6
+elapsed_seconds = 15.111275416
+failure = ""
+file = "mu0.15_beta4.6.jld2"
+mu = 0.15
+sha256 = "47bbbf1236f88f31b684cfb3ef7674f3cdda7c45da41dd415cd879dd779cc0b2"
+valid = true
+warning = ""
+[[points]]
+beta = 4.7
+elapsed_seconds = 15.752027459
+failure = ""
+file = "mu0.15_beta4.7.jld2"
+mu = 0.15
+sha256 = "15b9e1359b9f3a047308c7261921ce5adf489320bd03585c3df751d2d25b2586"
+valid = true
+warning = ""
+[[points]]
+beta = 4.8
+elapsed_seconds = 16.683524042
+failure = ""
+file = "mu0.15_beta4.8.jld2"
+mu = 0.15
+sha256 = "c9625a0080e6d132add27fcd99b8a1de70cb73fa6dd9837fe4d71376bb6bf561"
+valid = true
+warning = ""
+[[points]]
+beta = 4.9
+elapsed_seconds = 18.219007333
+failure = ""
+file = "mu0.15_beta4.9.jld2"
+mu = 0.15
+sha256 = "54858348825dcb680ca0d3474cf7368488058adfaf497ed1121c25cb7946f7e4"
+valid = true
+warning = ""
+[[points]]
+beta = 5.0
+elapsed_seconds = 20.01435125
+failure = ""
+file = "mu0.15_beta5.0.jld2"
+mu = 0.15
+sha256 = "c122861e508b44c20f859cbbb8e9d8cc060f0c8117ec8947244807c81f8addde"
+valid = true
+warning = ""
+[[points]]
+beta = 5.1
+elapsed_seconds = 20.40356975
+failure = ""
+file = "mu0.15_beta5.1.jld2"
+mu = 0.15
+sha256 = "637b9b2732eed5f91c3e3f6d6ec5af9251e5ee4871cfbb9f640bef50a7ca1084"
+valid = true
+warning = ""
+[[points]]
+beta = 5.2
+elapsed_seconds = 21.416010542
+failure = ""
+file = "mu0.15_beta5.2.jld2"
+mu = 0.15
+sha256 = "c1fc56e0d0694482085ade6d2ea4d1d55479ad0a00b6df0c9b974436565019e2"
+valid = true
+warning = ""
+[[points]]
+beta = 5.3
+elapsed_seconds = 22.79533625
+failure = ""
+file = "mu0.15_beta5.3.jld2"
+mu = 0.15
+sha256 = "20a755026b1e0fe5c5da11b5b429419d12c620ef9eba0af94d7e92a0f6315d90"
+valid = true
+warning = ""
+[[points]]
+beta = 5.4
+elapsed_seconds = 25.533942083
+failure = ""
+file = "mu0.15_beta5.4.jld2"
+mu = 0.15
+sha256 = "2a4d134c7b678ae5a3bd22059c03a97e37709c467b7cadb6c40f624d6af89631"
+valid = true
+warning = ""
+[[points]]
+beta = 5.5
+elapsed_seconds = 27.027918375
+failure = ""
+file = "mu0.15_beta5.5.jld2"
+mu = 0.15
+sha256 = "ef67c923e14adb081374c25f79ca56ff098cde025e360a8062b7e17baea10e90"
+valid = true
+warning = ""
+[[points]]
+beta = 5.6
+elapsed_seconds = 28.101550833
+failure = ""
+file = "mu0.15_beta5.6.jld2"
+mu = 0.15
+sha256 = "f255acddf10134027efbbf9cceb918b293df783ed15519e5f31a1f17368e9f00"
+valid = true
+warning = ""
+[[points]]
+beta = 5.7
+elapsed_seconds = 27.56410425
+failure = ""
+file = "mu0.15_beta5.7.jld2"
+mu = 0.15
+sha256 = "9756d1859a909b77f062195d2e825db8e6b71a303ef9b889b852c4a0f45809a8"
+valid = true
+warning = ""
+[[points]]
+beta = 5.8
+elapsed_seconds = 28.896793084
+failure = ""
+file = "mu0.15_beta5.8.jld2"
+mu = 0.15
+sha256 = "ce224777562f17baf92fd20e22eae23e2958e28a670e42b5cc8195625ba38586"
+valid = true
+warning = ""
+[[points]]
+beta = 5.9
+elapsed_seconds = 26.458782208
+failure = ""
+file = "mu0.15_beta5.9.jld2"
+mu = 0.15
+sha256 = "934dc6213ac39bf36170277f4eef51f3190d351a62987a18cd94d8af63c00aed"
+valid = true
+warning = ""
+[[points]]
+beta = 6.0
+elapsed_seconds = 29.964035083
+failure = ""
+file = "mu0.15_beta6.0.jld2"
+mu = 0.15
+sha256 = "4963f00d5d1c358d31b454ce44b6826f170b48d59b75bed27a73c78a021f9809"
+valid = true
+warning = ""
+[[points]]
+beta = 6.1
+elapsed_seconds = 33.696757583
+failure = ""
+file = "mu0.15_beta6.1.jld2"
+mu = 0.15
+sha256 = "57bcc2e455e961bd780e4df9a3288f4225d22e91435a745de3ae757c9fe181ee"
+valid = true
+warning = ""
+[[points]]
+beta = 6.2
+elapsed_seconds = 40.154995875
+failure = ""
+file = "mu0.15_beta6.2.jld2"
+mu = 0.15
+sha256 = "9762b3be5144bd83a1a96907f85794cc1c283986a362d3e7a9bd8649e5fca54c"
+valid = true
+warning = ""
+[[points]]
+beta = 6.3
+elapsed_seconds = 37.078238875
+failure = ""
+file = "mu0.15_beta6.3.jld2"
+mu = 0.15
+sha256 = "46d4ac38ae5b5adb36964a1b863a11ef35c2311e734bf159bae5ba5be32520b6"
+valid = true
+warning = ""
+[[points]]
+beta = 6.4
+elapsed_seconds = 43.848918875
+failure = ""
+file = "mu0.15_beta6.4.jld2"
+mu = 0.15
+sha256 = "d181cb23e8cae7ecf50b6531a6cf650661bff4d56e156921434efcb06bdb16bc"
+valid = true
+warning = ""
+[[points]]
+beta = 6.5
+elapsed_seconds = 40.592270375
+failure = ""
+file = "mu0.15_beta6.5.jld2"
+mu = 0.15
+sha256 = "b1671f3c44d2e4ac60d4cc70a6baba8e9123daf3fac787a2c20114c6b2eb446d"
+valid = true
+warning = ""
+[[points]]
+beta = 6.6
+elapsed_seconds = 39.632485833
+failure = ""
+file = "mu0.15_beta6.6.jld2"
+mu = 0.15
+sha256 = "2507c274e1a85a3b41b02d94cc80bd26f4723c45cb97e3a3126ef864cfb2ae59"
+valid = true
+warning = ""
+[[points]]
+beta = 6.7
+elapsed_seconds = 42.253677875
+failure = ""
+file = "mu0.15_beta6.7.jld2"
+mu = 0.15
+sha256 = "08e06f119df9acf4072687ef73e4bd6e30e313a0f122e839596760362f92975c"
+valid = true
+warning = ""
+[[points]]
+beta = 6.8
+elapsed_seconds = 109.829631167
+failure = ""
+file = "mu0.15_beta6.8.jld2"
+mu = 0.15
+sha256 = "b5ae8c24c3dc30dbdee1f1c7a8d97be05844a37f102c588bede003da77f349bc"
+valid = true
+warning = ""
+[[points]]
+beta = 6.9
+elapsed_seconds = 30.463967417
+failure = ""
+file = "mu0.15_beta6.9.jld2"
+mu = 0.15
+sha256 = "131fb7020de8354f76293499d53d5d2b75281a0d19e281345100ca7c68c5b758"
+valid = true
+warning = ""
+[[points]]
+beta = 7.0
+elapsed_seconds = 28.018343292
+failure = ""
+file = "mu0.15_beta7.0.jld2"
+mu = 0.15
+sha256 = "22e95bfe1bafac1256c5cae9960c0348183481ae757a1d99cac45298a11687d9"
+valid = true
+warning = ""
+[[points]]
+beta = 7.1
+elapsed_seconds = 27.220895375
+failure = ""
+file = "mu0.15_beta7.1.jld2"
+mu = 0.15
+sha256 = "69f41653a81cce6b820e176450b67b80ce5bce068c967d87996b6a016dccbee4"
+valid = true
+warning = ""
+[[points]]
+beta = 7.2
+elapsed_seconds = 27.363270333
+failure = ""
+file = "mu0.15_beta7.2.jld2"
+mu = 0.15
+sha256 = "253d2394a03bf67a4fd4f4a7f12840112cbf614f5485da980e92375c0013652c"
+valid = true
+warning = ""
+[[points]]
+beta = 7.3
+elapsed_seconds = 29.406085833
+failure = ""
+file = "mu0.15_beta7.3.jld2"
+mu = 0.15
+sha256 = "58f9a51fdb59b0d675c5ef3be28ba44ea3feb1f18edc275e570a3013b34b4080"
+valid = true
+warning = ""
+[[points]]
+beta = 7.4
+elapsed_seconds = 29.460985208
+failure = ""
+file = "mu0.15_beta7.4.jld2"
+mu = 0.15
+sha256 = "0ad694ab2f2efb0111ef5d28a4cca880ccfc2c03b6cd94ef462a2938560561b4"
+valid = true
+warning = ""
+[[points]]
+beta = 7.5
+elapsed_seconds = 26.638845042
+failure = ""
+file = "mu0.15_beta7.5.jld2"
+mu = 0.15
+sha256 = "0730e734c35cf645475b2511f0cc46e4ff2ee31579a7e6263a75563511a45ab1"
+valid = true
+warning = ""
+[[points]]
+beta = 7.6
+elapsed_seconds = 28.567006334
+failure = ""
+file = "mu0.15_beta7.6.jld2"
+mu = 0.15
+sha256 = "070193f3be5def6844b74321101816fb1d21f7fcdaf36cfa0cbad0437bb45cb2"
+valid = true
+warning = ""
+[[points]]
+beta = 7.7
+elapsed_seconds = 26.457393583
+failure = ""
+file = "mu0.15_beta7.7.jld2"
+mu = 0.15
+sha256 = "6466c90af57043e4572f2e29e75a4cdfac04aff0a06f107a96116b14a28be8db"
+valid = true
+warning = ""
+[[points]]
+beta = 7.8
+elapsed_seconds = 27.247568625
+failure = ""
+file = "mu0.15_beta7.8.jld2"
+mu = 0.15
+sha256 = "e93bc955a371627d7a3c5e53839946e1a15e9f3abc2c68ade0b5ae2e46120a5c"
+valid = true
+warning = ""
+[[points]]
+beta = 7.9
+elapsed_seconds = 27.736127333
+failure = ""
+file = "mu0.15_beta7.9.jld2"
+mu = 0.15
+sha256 = "6caad5ab05c28ab6d19a88854ce75e351be6bea5101c92cd4bb07b7bdaa74057"
+valid = true
+warning = ""
+[[points]]
+beta = 8.0
+elapsed_seconds = 26.676241542
+failure = ""
+file = "mu0.15_beta8.0.jld2"
+mu = 0.15
+sha256 = "acc63843f9432d1534548fa0e72b6e383b584f8ad5d850fce389f6cef9caaac0"
+valid = true
+warning = ""
+[[points]]
+beta = 4.0
+elapsed_seconds = 9.402334542
+failure = ""
+file = "mu0.3_beta4.0.jld2"
+mu = 0.3
+sha256 = "ba04017716a7ffe3b7826e565b545e36ee25623da108fcaca3dd0acf5611eabc"
+valid = true
+warning = ""
+[[points]]
+beta = 4.1
+elapsed_seconds = 9.072857167
+failure = ""
+file = "mu0.3_beta4.1.jld2"
+mu = 0.3
+sha256 = "32dd5319676a7ad4c71aa85259b419e6b9f5f51900af18a7357852feda0d1288"
+valid = true
+warning = ""
+[[points]]
+beta = 4.2
+elapsed_seconds = 10.298445334
+failure = ""
+file = "mu0.3_beta4.2.jld2"
+mu = 0.3
+sha256 = "e484a25ae2ec61672212ecc1879f578f7033e538ed225a0902eb8cc686ab9b93"
+valid = true
+warning = ""
+[[points]]
+beta = 4.3
+elapsed_seconds = 10.629809917
+failure = ""
+file = "mu0.3_beta4.3.jld2"
+mu = 0.3
+sha256 = "aeee4ed30f18394e7b1839ad51232c76ad1dc83d0b2f10f28f7fd7c86c449590"
+valid = true
+warning = ""
+[[points]]
+beta = 4.4
+elapsed_seconds = 12.48220375
+failure = ""
+file = "mu0.3_beta4.4.jld2"
+mu = 0.3
+sha256 = "4289b8d7c380eeb32ab06946a7cea4f82ded173f8376e910bef2b61364bd31b6"
+valid = true
+warning = ""
+[[points]]
+beta = 4.5
+elapsed_seconds = 12.965992
+failure = ""
+file = "mu0.3_beta4.5.jld2"
+mu = 0.3
+sha256 = "4f632b730717cca5670276966cc0e6eb0e071e4ebafbe0f9c599520f3e203ef9"
+valid = true
+warning = ""
+[[points]]
+beta = 4.6
+elapsed_seconds = 14.487387417
+failure = ""
+file = "mu0.3_beta4.6.jld2"
+mu = 0.3
+sha256 = "fe3bf3eeaa49ad658f266256f8156acc8ce8cb7d887ead1b38d6b713b4d62dbc"
+valid = true
+warning = ""
+[[points]]
+beta = 4.7
+elapsed_seconds = 13.930888375
+failure = ""
+file = "mu0.3_beta4.7.jld2"
+mu = 0.3
+sha256 = "0240bd9e33cb6710c5494f67add90c5fac88bb2b669d34a7d15ee2d6eaaf9e92"
+valid = true
+warning = ""
+[[points]]
+beta = 4.8
+elapsed_seconds = 16.111780417
+failure = ""
+file = "mu0.3_beta4.8.jld2"
+mu = 0.3
+sha256 = "16c929e70b2fa88c25bc0967c9dd76182ff7f00ea6141e2956b96528b2909946"
+valid = true
+warning = ""
+[[points]]
+beta = 4.9
+elapsed_seconds = 18.1095245
+failure = ""
+file = "mu0.3_beta4.9.jld2"
+mu = 0.3
+sha256 = "f516c4007b28b0e703b07a827fb5afd7d078b9450c29474eb4cfa17aeaf05196"
+valid = true
+warning = ""
+[[points]]
+beta = 5.0
+elapsed_seconds = 18.541952542
+failure = ""
+file = "mu0.3_beta5.0.jld2"
+mu = 0.3
+sha256 = "324c7a74f0e82e5d1dedf1510d8767321d7a029f16e14bddb4b7d6b273fae870"
+valid = true
+warning = ""
+[[points]]
+beta = 5.1
+elapsed_seconds = 20.855812042
+failure = ""
+file = "mu0.3_beta5.1.jld2"
+mu = 0.3
+sha256 = "84a1f811ed51deb0949fcf6c9ee36538695494d6464c4dfd88effdb5044f9573"
+valid = true
+warning = ""
+[[points]]
+beta = 5.2
+elapsed_seconds = 20.341601709
+failure = ""
+file = "mu0.3_beta5.2.jld2"
+mu = 0.3
+sha256 = "2dfecb0a2588efe933eae54f6dc5082cf35a7f38ada95c3c8a2d50b97bc66186"
+valid = true
+warning = ""
+[[points]]
+beta = 5.3
+elapsed_seconds = 21.495455333
+failure = ""
+file = "mu0.3_beta5.3.jld2"
+mu = 0.3
+sha256 = "dce3603e64e181beaaa37358826f7cbff8743812f13ebaa20a6d89184adfd975"
+valid = true
+warning = ""
+[[points]]
+beta = 5.4
+elapsed_seconds = 23.78856975
+failure = ""
+file = "mu0.3_beta5.4.jld2"
+mu = 0.3
+sha256 = "8b03987d59a310964143f1992d068e3d91e31deb2162b61c4d43eee09f0121e1"
+valid = true
+warning = ""
+[[points]]
+beta = 5.5
+elapsed_seconds = 25.421504292
+failure = ""
+file = "mu0.3_beta5.5.jld2"
+mu = 0.3
+sha256 = "65847ebc1d640e7c1d65c03d306b51758cd848fadcef47f79353c772ab910a58"
+valid = true
+warning = ""
+[[points]]
+beta = 5.6
+elapsed_seconds = 27.441697625
+failure = ""
+file = "mu0.3_beta5.6.jld2"
+mu = 0.3
+sha256 = "c99290c444e6abe2ee79521ae23fa34a6e8c8534a354f34d1e03bef8b68bf72d"
+valid = true
+warning = ""
+[[points]]
+beta = 5.7
+elapsed_seconds = 28.584755083
+failure = ""
+file = "mu0.3_beta5.7.jld2"
+mu = 0.3
+sha256 = "071e0bafbc432774983752d07bb2fcf781191e706f1e8912c4d4e38c59e4f971"
+valid = true
+warning = ""
+[[points]]
+beta = 5.8
+elapsed_seconds = 27.630883666
+failure = ""
+file = "mu0.3_beta5.8.jld2"
+mu = 0.3
+sha256 = "043da49584d681ecdf8494a8017b51a058cd75e2dec85e0a84eb480a4c3841fb"
+valid = true
+warning = ""
+[[points]]
+beta = 5.9
+elapsed_seconds = 29.833423583
+failure = ""
+file = "mu0.3_beta5.9.jld2"
+mu = 0.3
+sha256 = "bc6d993363e811e79a7a140465452cc1c942d6d005bf956304ae1672447e5129"
+valid = true
+warning = ""
+[[points]]
+beta = 6.0
+elapsed_seconds = 29.619185209
+failure = ""
+file = "mu0.3_beta6.0.jld2"
+mu = 0.3
+sha256 = "6ae91e0fd88ff08c9954188117cb271a130d80eae11c9284c58354a0594dccac"
+valid = true
+warning = ""
+[[points]]
+beta = 6.1
+elapsed_seconds = 31.304485167
+failure = ""
+file = "mu0.3_beta6.1.jld2"
+mu = 0.3
+sha256 = "a16c20e03f212378025da59354b7c5284c2e274530c0cac2b0d3e038c0dcce70"
+valid = true
+warning = ""
+[[points]]
+beta = 6.2
+elapsed_seconds = 39.698219792
+failure = ""
+file = "mu0.3_beta6.2.jld2"
+mu = 0.3
+sha256 = "cd4895d04f7bc1a3e21088bb625049885ded5ad98132233c3bea4009d88b9b0e"
+valid = true
+warning = ""
+[[points]]
+beta = 6.3
+elapsed_seconds = 39.156097167
+failure = ""
+file = "mu0.3_beta6.3.jld2"
+mu = 0.3
+sha256 = "f522b261d87edf5de00b9417a1c34fe3eed2107ad5cf49684f52dd543aa8990b"
+valid = true
+warning = ""
+[[points]]
+beta = 6.4
+elapsed_seconds = 42.828176791
+failure = ""
+file = "mu0.3_beta6.4.jld2"
+mu = 0.3
+sha256 = "b3ea6a47d7cad15885e13ff2a2d04636ec51af5b71ef72b0225e6b0b5e7a0f5f"
+valid = true
+warning = ""
+[[points]]
+beta = 6.5
+elapsed_seconds = 44.700746083
+failure = ""
+file = "mu0.3_beta6.5.jld2"
+mu = 0.3
+sha256 = "0e26904488cfccb08f1f32a40cc4b4e4070f51769e35e77d4c7ccc9d6ffbd055"
+valid = true
+warning = ""
+[[points]]
+beta = 6.6
+elapsed_seconds = 41.167593167
+failure = ""
+file = "mu0.3_beta6.6.jld2"
+mu = 0.3
+sha256 = "06319aed899a394f9052293ed37f6ec54ebe0e8c9e997d0f3e38e2e05de2638b"
+valid = true
+warning = ""
+[[points]]
+beta = 6.7
+elapsed_seconds = 43.616383459
+failure = ""
+file = "mu0.3_beta6.7.jld2"
+mu = 0.3
+sha256 = "2bad77c3f9ae6404ccf921139802cf3b1ab2051194bd6956c41a9a34de009f36"
+valid = true
+warning = ""
+[[points]]
+beta = 6.8
+elapsed_seconds = 108.529032125
+failure = ""
+file = "mu0.3_beta6.8.jld2"
+mu = 0.3
+sha256 = "460046b1672e073a6f3e6879c08f9f697ba59f7504d9c99a58b3006b24db924a"
+valid = true
+warning = ""
+[[points]]
+beta = 6.9
+elapsed_seconds = 31.674279333
+failure = ""
+file = "mu0.3_beta6.9.jld2"
+mu = 0.3
+sha256 = "227fa7c3d3ce4afd0710e2bafd5dcbb163eeb92e305b3a757dfa30704178a807"
+valid = true
+warning = ""
+[[points]]
+beta = 7.0
+elapsed_seconds = 28.720075375
+failure = ""
+file = "mu0.3_beta7.0.jld2"
+mu = 0.3
+sha256 = "b19436cf38d0167192256e2e3642f54f855be4310ada8784d4e60e0f10f4ce04"
+valid = true
+warning = ""
+[[points]]
+beta = 7.1
+elapsed_seconds = 26.835588708
+failure = ""
+file = "mu0.3_beta7.1.jld2"
+mu = 0.3
+sha256 = "c4332dcb0317d8d5da319ce2bb3485c10134be9b5798bb85dae97a1962407125"
+valid = true
+warning = ""
+[[points]]
+beta = 7.2
+elapsed_seconds = 26.641202375
+failure = ""
+file = "mu0.3_beta7.2.jld2"
+mu = 0.3
+sha256 = "cc40d63803a860329839d6d6d6f4254596dedf057cbe79f254afbef5a6685a9e"
+valid = true
+warning = ""
+[[points]]
+beta = 7.3
+elapsed_seconds = 28.665243833
+failure = ""
+file = "mu0.3_beta7.3.jld2"
+mu = 0.3
+sha256 = "0f4db20211c4c18b94db8a2a3d5947cab8004773c80e6524883fd05174234a2a"
+valid = true
+warning = ""
+[[points]]
+beta = 7.4
+elapsed_seconds = 29.85990425
+failure = ""
+file = "mu0.3_beta7.4.jld2"
+mu = 0.3
+sha256 = "28927a1674330d5bd0071e376c37ad2956ce4c875f861b9fe9edae983248757f"
+valid = true
+warning = ""
+[[points]]
+beta = 7.5
+elapsed_seconds = 26.433428583
+failure = ""
+file = "mu0.3_beta7.5.jld2"
+mu = 0.3
+sha256 = "53f645c97312a36b2fc10e2f8f4dd81b4a694c0914cf6633f21447fd1755a0c3"
+valid = true
+warning = ""
+[[points]]
+beta = 7.6
+elapsed_seconds = 27.528476458
+failure = ""
+file = "mu0.3_beta7.6.jld2"
+mu = 0.3
+sha256 = "578326d3ebd323c85de22d40710ad4b0c87d4561fc9a7b5494b5ec0334b87363"
+valid = true
+warning = ""
+[[points]]
+beta = 7.7
+elapsed_seconds = 27.117055333
+failure = ""
+file = "mu0.3_beta7.7.jld2"
+mu = 0.3
+sha256 = "634dad24c0bbb6b4f124f6d9b1feebe9126ee67b624eb0cff44f7c8760f124bb"
+valid = true
+warning = ""
+[[points]]
+beta = 7.8
+elapsed_seconds = 27.951392167
+failure = ""
+file = "mu0.3_beta7.8.jld2"
+mu = 0.3
+sha256 = "1f796d5b65598d95eb501b666a20c41b2ea0e8afd996331dbbe60e84363bf8c3"
+valid = true
+warning = ""
+[[points]]
+beta = 7.9
+elapsed_seconds = 28.323135084
+failure = ""
+file = "mu0.3_beta7.9.jld2"
+mu = 0.3
+sha256 = "467d2fe253acc8b10f9ab98e3d09bf8592aa38721d1e9554f06fcdde2aad42c7"
+valid = true
+warning = ""
+[[points]]
+beta = 8.0
+elapsed_seconds = 26.811530583
+failure = ""
+file = "mu0.3_beta8.0.jld2"
+mu = 0.3
+sha256 = "b523d4c7306d98205db844bd79c38df7fe48ecf31f60443d74cde2103ad3120f"
+valid = true
+warning = ""

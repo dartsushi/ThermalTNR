@@ -44,16 +44,17 @@ end
 
 function series!(ax, x, y, style; label, filled=false)
     all(>(0), y) || throw(ArgumentError("Cannot plot a nonpositive error for $label"))
-    scatterlines!(ax, x, y; style..., label, linewidth=1.05, markersize=4.4,
-                  markercolor=filled ? style.color : :white, strokecolor=style.color, strokewidth=0.85)
+    scatterlines!(ax, x, y; style..., label, linewidth=1.1, markersize=5.1,
+                  markercolor=filled ? style.color : :white, strokecolor=style.color, strokewidth=0.9)
 end
 
-function draw_sweep!(ax, points, styles)
+function draw_sweep!(ax, points, styles; inset_legend=false)
     tc = points[("Ising", "TRG", 1.0)].T
-    vlines!(ax, [tc]; color="#85898C", linestyle=:dash, linewidth=0.7)
+    vlines!(ax, [tc]; ymax=inset_legend ? 0.84 : 1, color="#85898C", linestyle=:dash, linewidth=0.7)
     for method in SWEEP_METHODS
         rows = [points[("Ising", method, ratio)] for ratio in RATIOS]
-        label = method == "GlobalTNR" ? "GlobalTNR (α=10)" : method
+        # In the combined figure the GlobalTNR tick in (b) gives the shared weight.
+        label = !inset_legend && method == "GlobalTNR" ? "GlobalTNR (α=10)" : method
         series!(ax, [r.T for r in rows], [r.abs_error for r in rows], styles[method];
                 label, filled=(method == "GlobalTNR"))
     end
@@ -63,49 +64,75 @@ function draw_sweep!(ax, points, styles)
     ax.xlabel = L"T\ (J/k_{\mathrm{B}})"
 end
 
-function scientific(x; digits=2)
+function scientific(x; digits=2, compact=false)
     mantissa, exponent = split(@sprintf("%.*e", digits-1, x), 'e')
-    return mantissa * raw"\times 10^{" * string(parse(Int, exponent)) * "}"
+    times = compact ? raw"\!\times\!" : raw"\times "
+    return mantissa * times * "10^{" * string(parse(Int, exponent)) * "}"
 end
 
-function draw_table!(ax, points, styles; label_values=true)
+function draw_table!(ax, points, styles; label_values=true, value_size=8, method_size=8.3)
+    # Give the longer category names enough room at manuscript size.
+    positions = [1.0, 1.87, 2.84, 3.93, 5.14]
     for (model, ratio, label) in (("Ising", 1.0, L"\mathrm{Ising\ at\ }T_c"),
                                   ("Square ice", missing, "Six-vertex ice"))
         errors = [points[(model, method, ratio)].abs_error for method in TABLE_METHODS]
         style = styles[model]
-        series!(ax, eachindex(errors), errors, style; label)
+        series!(ax, positions, errors, style; label)
         if label_values
             for (i, y) in pairs(errors)
+                # Steep segments need extra clearance below the first circle
+                # and to the left of the two final markers.
                 above = model == "Square ice" && i < length(errors)
-                align = above || i == 1 ? :center : :right
-                offset = above ? (1, 3) : (3, i == 1 ? -13 : -3)
-                text!(ax, i, y; text=latexstring(scientific(y)), color=style.color, fontsize=8,
-                      offset, align=(align, above ? :bottom : :top))
+                offset, align = if above
+                    ((2, 3), (4, 4), (5, 5), (6, 5))[i], (:center, :bottom)
+                elseif i == 1
+                    (1, -12), (:center, :top)
+                else
+                    (2, -3), (:right, :top)
+                end
+                text!(ax, positions[i], y; text=latexstring(scientific(y; compact=true)), color=style.color,
+                      fontsize=value_size, offset, align)
             end
         end
     end
-    ax.xticks = (1:5, ["TRG", "GTRG", "CTMRG", "Loop-TNR", "GlobalTNR\nα=10"])
-    ax.xticklabelsize = 8.3
+    ax.xticks = (positions, ["TRG", "GTRG", "CTMRG", "Loop-TNR", "GlobalTNR\nα=10"])
+    ax.xticklabelsize = method_size
     ax.xticksvisible = false
     ax.xlabel = "Algorithm"
-    xlims!(ax, 0.51, 5.55)
+    xlims!(ax, 0.53, 5.78)
 end
 
 """Draw the seven-temperature scan and the two-model table on a shared error scale."""
 function benchmark_figure(points; sweep_styles=SWEEP_STYLES, table_styles=TABLE_STYLES,
-                          label_values=true, size=(TEXT_WIDTH, 234), ylimits=(1e-10, 8e-4))
-    fig = Figure(; size, figure_padding=(5, 6, 5, 2))
-    left = error_axis(fig[1, 1]; title="(a)", titlesize=14)
-    right = error_axis(fig[1, 2]; title="(b)", titlesize=14)
+                          label_values=true, size=(TEXT_WIDTH, 186), ylimits=(1e-10, 9.8e-4),
+                          label_size=13, tick_size=12, legend_size=10, value_size=10.4,
+                          method_size=10)
+    fig = Figure(; size, figure_padding=(3, 4, 2, 4))
+    axes = (; xlabelsize=label_size, ylabelsize=label_size,
+            xticklabelsize=tick_size, yticklabelsize=tick_size, xticklabelpad=2)
+    left = error_axis(fig[1, 1]; axes...)
+    right = error_axis(fig[1, 2]; axes...)
     linkyaxes!(left, right)
-    draw_sweep!(left, points, sweep_styles)
-    draw_table!(right, points, table_styles; label_values)
+    draw_sweep!(left, points, sweep_styles; inset_legend=true)
+    draw_table!(right, points, table_styles; label_values, value_size, method_size)
     hideydecorations!(right; ticks=false, minorticks=false, grid=false)
     ylims!(left, ylimits...)
-    Legend(fig[2, 1], left; orientation=:horizontal, nbanks=2, tellwidth=false)
-    Legend(fig[2, 2], right; orientation=:horizontal, tellwidth=false, labelsize=10)
-    colgap!(fig.layout, 12)
-    rowgap!(fig.layout, 2)
+    # Align both axis titles, using the space beside the second line of
+    # the GlobalTNR tick label for the algorithm title.
+    right.xlabelpadding = 1 - method_size
+    # Both keys fit in the empty parts of the shared log scale.
+    key = (; framevisible=true, framecolor=:transparent, backgroundcolor=:white,
+           padding=(2, 2, 1, 1), patchlabelgap=2, rowgap=0, colgap=5)
+    axislegend(left; key..., position=:lt, orientation=:vertical, nbanks=3,
+               labelsize=legend_size, patchsize=(12, 7), margin=(4, 0, 0, 3))
+    axislegend(right; key..., position=:lb, labelsize=legend_size+1,
+               patchsize=(18, 8), margin=(5, 0, 3, 0))
+    for (ax, tag) in ((left, "(a)"), (right, "(b)"))
+        text!(ax, 0.98, 0.98; text=tag, space=:relative, align=(:right, :top),
+              fontsize=13, font=:bold)
+    end
+    colgap!(fig.layout, 8)
+    colsize!(fig.layout, 1, Relative(0.47))
     return fig, (left, right)
 end
 

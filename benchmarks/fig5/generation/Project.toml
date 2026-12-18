@@ -1,0 +1,18 @@
+[deps]
+ClusterExpansions = "92b11117-b6de-4aaf-9615-3d4572a43351"
+JLD2 = "033835bb-8acc-5ee8-8aae-3f567f8a3819"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+Pkg = "44cfe95a-1eb2-52ea-b672-e2afdf69b78f"
+SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
+TensorKit = "07d1fe3e-3e46-537d-9eac-e9e13d0d4cec"
+TensorKitTensors = "41b62e7d-e9d1-4e23-942c-79a97adf954b"
+
+[sources]
+ClusterExpansions = {url = "https://github.com/sanderdemeyer/ClusterExpansions.git", rev = "5dfe0b2e150e8783d171fa6ed5818de27ecc18ce"}
+
+[compat]
+ClusterExpansions = "=0.2.0"
+JLD2 = "=0.6.7"
+TensorKit = "=0.17.1"
+TensorKitTensors = "=0.3.1"
+julia = "1.12"

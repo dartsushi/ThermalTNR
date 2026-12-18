@@ -95,6 +95,16 @@ point checked. Timing and exact optimizer trajectories can vary by machine.
 Several paper runs reach their fixed iteration caps; their convergence
 diagnostics are retained rather than interpreted as fully converged solves.
 
+## Hubbard Figure 5
+
+The [Figure 5 workflow](benchmarks/fig5/README.md) provides a Julia PEPO
+generator, resumable native LoopTNR scan, CairoMakie figure, and IJulia
+notebook for the three chemical potentials in the finite-temperature
+Hubbard figure. It uses χτ = 12, χ = 32, 12 loop sweeps, and RG step 13.
+Its numerical inputs and dependency environment are described separately
+from the classical-model benchmarks above. The verification record documents
+an unresolved discrepancy between the fresh μ₊ = 0 curve and the manuscript.
+
 ## Tests and layout
 
 ```sh
@@ -122,7 +132,8 @@ CFT eigenvalue normalization, thread counts, and comparisons with fresh runs.
 `EnvironmentTNR.jl` retains the earlier include path for the public numerical
 implementation. Personal input tensors, local experiment runners, scratch
 files, executed notebooks, and legacy working copies are ignored by Git.
-They are not needed by any command above. Only the three selected figure
+They are not needed by the classical-model commands above. Fresh Figure 5
+scans require the separately generated PEPO inputs. Only the three selected figure
 PDFs and their PNG previews are included from `output/`.
 
 Detailed numerical conventions and convergence comparisons are in
